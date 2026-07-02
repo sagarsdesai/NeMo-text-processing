@@ -26,6 +26,7 @@ from nemo_text_processing.text_normalization.en.graph_utils import (
     generator_main,
 )
 from nemo_text_processing.text_normalization.en.taggers.abbreviation import AbbreviationFst
+from nemo_text_processing.text_normalization.en.taggers.account_number import AccountNumberFst
 from nemo_text_processing.text_normalization.en.taggers.cardinal import CardinalFst
 from nemo_text_processing.text_normalization.en.taggers.date import DateFst
 from nemo_text_processing.text_normalization.en.taggers.decimal import DecimalFst
@@ -157,6 +158,12 @@ class ClassifyFst(GraphFst):
             logger.debug(f"serial: {time.time() - start_time: .2f}s -- {serial_graph.num_states()} nodes")
 
             start_time = time.time()
+            account_number_graph = AccountNumberFst(deterministic=deterministic).fst
+            logger.debug(
+                f"account_number: {time.time() - start_time: .2f}s -- {account_number_graph.num_states()} nodes"
+            )
+
+            start_time = time.time()
             v_time_graph = vTimeFst(deterministic=deterministic).fst
             v_ordinal_graph = vOrdinalFst(deterministic=deterministic)
             v_date_graph = vDateFst(ordinal=v_ordinal_graph, deterministic=deterministic).fst
@@ -201,6 +208,7 @@ class ClassifyFst(GraphFst):
                 | pynutil.add_weight(range_graph, 1.1)
                 | pynutil.add_weight(serial_graph, 1.12)  # should be higher than the rest of the classes
                 | pynutil.add_weight(graph_range_money, 1.1)
+                | pynutil.add_weight(account_number_graph, 1.09)  # cue-gated, so no ambiguity with cardinal
             )
 
             # roman_graph = RomanFst(deterministic=deterministic).fst

@@ -1,0 +1,4 @@
+account number 123456789012~account number one two three four, five six seven eight, nine zero one two
+acct. 1234567890~account number one two three four, five six seven eight, nine zero
+a/c 555000111~account number five five five zero, zero zero one one, one
+Your account number 123456789012 has a balance of $19.99.~Your account number one two three four, five six seven eight, nine zero one two has a balance of nineteen dollars ninety nine cents.
